@@ -1,0 +1,10 @@
+{
+  "name": "motor-speed-control-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Interactive 3D solderless breadboard wiring simulator for the AC phase-controlled motor speed circuit",
+  "scripts": {
+    "start": "python -m http.server 8000"
+  }
+}

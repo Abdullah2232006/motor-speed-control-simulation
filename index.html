@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Motor Speed Control — 3D Breadboard</title>
+  <link rel="icon" href="data:," />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three/three.module.js",
+        "three/addons/controls/OrbitControls.js": "./vendor/three/OrbitControls.js"
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="scene-container" aria-label="3D breadboard circuit view"></div>
+
+  <!-- Top-left: Title + Status Pill -->
+  <header class="hud hud-top-left" aria-label="Project status">
+    <div class="pill title-pill">
+      <span class="app-title">Motor Speed Control</span>
+      <span id="status-pill" class="status-badge status-ready" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Ready</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- Top-right: View Toggle + Steps Drawer Toggle + Compact Scope A -->
+  <div class="hud hud-top-right">
+    <div class="pill top-actions" role="toolbar" aria-label="View and steps controls">
+      <div class="segmented" role="group" aria-label="Camera view">
+        <button id="btn-view-3d" type="button" class="seg-btn is-active" aria-pressed="true">3D</button>
+        <button id="btn-view-top" type="button" class="seg-btn" aria-pressed="false">Top</button>
+      </div>
+      <span class="v-divider" aria-hidden="true"></span>
+      <button id="btn-steps-toggle" type="button" class="pill-btn" aria-expanded="false" aria-controls="steps-drawer">
+        Steps
+      </button>
+    </div>
+
+    <div class="pill scope-card" aria-label="Scope A SCR anode waveform">
+      <div class="scope-header">
+        <span class="scope-label">Scope A</span>
+        <span id="scope-meta" class="scope-meta">--°</span>
+      </div>
+      <canvas id="scope-canvas" width="320" height="84"></canvas>
+    </div>
+
+    <aside id="steps-drawer" class="pill steps-drawer" hidden aria-label="Wiring steps checklist">
+      <div class="drawer-header">
+        <span class="drawer-title">Checklist</span>
+        <span id="drawer-count" class="drawer-count">0/0</span>
+      </div>
+      <ul id="steps-list" class="steps-list"></ul>
+    </aside>
+  </div>
+
+  <!-- Bottom-center: Micro-tooltip + Minimal Floating Control Bar -->
+  <div class="hud hud-bottom-center">
+    <div id="hint-pill" class="pill hint-pill" role="status" aria-live="polite">
+      <span id="hint-swatch" class="hint-swatch" hidden aria-hidden="true"></span>
+      <span id="hint-text">Loading circuit…</span>
+    </div>
+
+    <div class="pill control-bar" role="toolbar" aria-label="Simulation controls">
+      <div class="ctrl-group ctrl-steps">
+        <button id="btn-reset" type="button" class="bar-btn" title="Disconnect all">Reset</button>
+        <button id="btn-prev" type="button" class="bar-btn icon-btn" title="Previous step (Left Arrow)" aria-label="Previous step">&#9664;</button>
+        <div class="step-slider-wrap">
+          <input id="step-slider" type="range" min="0" max="1" step="1" value="0" aria-label="Wired steps" />
+          <span id="step-count" class="num-readout">0/0</span>
+        </div>
+        <button id="btn-next" type="button" class="bar-btn icon-btn" title="Next step (Right Arrow)" aria-label="Next step">&#9654;</button>
+        <button id="btn-all" type="button" class="bar-btn" title="Connect all">All</button>
+      </div>
+
+      <span class="v-divider" aria-hidden="true"></span>
+
+      <button id="btn-power" type="button" class="bar-btn power-btn" aria-pressed="false" title="Toggle power (Space)">
+        <span class="power-dot" aria-hidden="true"></span>
+        <span>Power</span>
+      </button>
+
+      <span class="v-divider" aria-hidden="true"></span>
+
+      <label class="ctrl-group ctrl-rv1" for="rv1-slider">
+        <span class="rv1-label">RV1</span>
+        <input id="rv1-slider" type="range" min="0" max="100" step="1" value="75" aria-label="RV1 potentiometer speed" />
+        <span id="rv1-value" class="num-readout rv1-num">75%</span>
+      </label>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
